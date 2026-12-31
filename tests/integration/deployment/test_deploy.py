@@ -409,6 +409,11 @@ class PartialDeployTests(unittest.TestCase):
         self.assertEqual(set(self.sys.recreated), set(deploy.SERVICES))
         self.assertEqual(self.sys.orphans, set())
 
+    def test_naming_every_service_still_leaves_other_containers_of_the_project(self):
+        self.deploy(*deploy.SERVICES)
+        self.assertEqual(self.sys.orphans, {'neighbour'})
+        self.assertEqual(self.sys.running['routes']['ref'], self.v2['routes']['ref'])
+
     def test_a_stopped_service_outside_the_selection_stays_stopped(self):
         self.v1['tor'] = {**self.v1['tor'], 'state': 'exited'}
         self.sys.running['tor'] = dict(self.v1['tor'])

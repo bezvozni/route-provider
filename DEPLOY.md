@@ -56,7 +56,8 @@ python -X utf8 -B deploy.py rollback                       # the exact images be
 - Images are pulled or built and resolved to digests before anything stops. A failed pull leaves
   the stack as it was.
 - `--only` touches the named services: with `--force`, when a start fails and in the automatic
-  rollback. Only a deploy of the whole stack removes containers `compose.yaml` does not name.
+  rollback. Containers `compose.yaml` does not name are removed only by a deploy without
+  `--only` and by `rollback`.
 - A failed start or an API that does not answer sends back the containers this deploy replaced,
   and no others. The record in `.deploy-state.json` changes only on success.
 - `rollback` needs a recorded previous release; after a first deploy there is none.

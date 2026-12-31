@@ -147,6 +147,7 @@ class DeployManager:
         health_timeout,
         poll_interval,
         allow_rollback,
+        remove_orphans,
     ):
         previous_snapshot = None
         if any(info.get('state') == 'running' and info.get('ref') for info in running.values()):
@@ -174,7 +175,6 @@ class DeployManager:
                 force or running.get(svc, {}).get('state') != 'running'
                 or not _same_image(running.get(svc), target_images[svc]))
         ]
-        whole = set(selected) == set(SERVICES)
         if not changed:
             self.log(f'All selected services already run exact immutable images for {target_release}.')
             new_state = {
@@ -194,7 +194,7 @@ class DeployManager:
         self.log(f'Starting updated services pinned by immutable digest: {", ".join(ordered)}')
         try:
             self.sys.up_services(ordered, target_refs, release=target_release,
-                                 force_recreate=force, remove_orphans=whole)
+                                 force_recreate=force, remove_orphans=remove_orphans)
             if check:
                 self._wait_healthy(timeout=health_timeout, poll_interval=poll_interval)
         except Exception as err:
@@ -294,6 +294,8 @@ class DeployManager:
             health_timeout=health_timeout,
             poll_interval=poll_interval,
             allow_rollback=True,
+            # Naming the services, even all of them, leaves every other container alone.
+            remove_orphans=not services,
         )
 
     def rollback(
@@ -334,4 +336,5 @@ class DeployManager:
             health_timeout=health_timeout,
             poll_interval=poll_interval,
             allow_rollback=False,
+            remove_orphans=True,
         )
