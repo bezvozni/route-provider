@@ -10,8 +10,8 @@ project name, ports, volumes and private folder, and everything is removed at th
 provider, route, key or site is involved.
 
 It checks by container id which services a deploy replaced: a partial deploy, ``--force``,
-a start that fails halfway with its automatic rollback, a routes that never answers, a
-full deploy and a rollback. It also checks the switch from the stack that ran these services
+a start that fails halfway with its automatic rollback, a routes that never answers, every
+service by name, a full deploy and a rollback. It also checks the switch from the stack that ran these services
 before (DEPLOY.md): with STATE_PREFIX the volumes of that stack are used, and a client in
 another project reaches routes by name over ROUTES_NETWORK.
 """
@@ -193,7 +193,9 @@ def main():
             stack.expect('a routes that never answers', {'routes'}, lambda: stack.deploy('sick', 'routes', timeout=5.0),
                          error='rolled back')
             assert stack.release_of('routes')[1] == 'v1', 'routes did not go back'
+            stack.expect('every service by name', {'opera'}, lambda: stack.deploy('v1', *SERVICES))
             assert neighbour_runs(), 'a partial deploy removed a container it does not know'
+            stack.expect('opera again', {'opera'}, lambda: stack.deploy('v2', 'opera'))
             stack.expect('the rest of the stack', set(SERVICES) - {'opera'}, lambda: stack.deploy('v2'))
             assert not neighbour_runs(), 'a full deploy left an orphan'
             stack.expect('rollback', set(SERVICES) - {'opera'},
