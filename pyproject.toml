@@ -1,0 +1,20 @@
+# The client package only: consumers install route_provider_client and nothing of the server.
+# The server runs from its images (Dockerfile, compose.yaml).
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "route-provider-client"
+description = "Client of the route provider: its API, its route stream and relay helpers"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+dependencies = []
+
+[tool.setuptools]
+packages = ["route_provider_client"]
+
+[tool.setuptools.dynamic]
+version = { attr = "route_provider_client.__version__" }

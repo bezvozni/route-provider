@@ -1,0 +1,32 @@
+# Only build inputs enter the Docker context. Nothing from tests/ is let in.
+**
+!Dockerfile
+!ci/requirements-routes.txt
+!ci/requirements-telemetry.txt
+!docker/routes.json
+!docker/routes-stack.json
+
+# Python package sources and static data (no private state, no VPN binaries or Tor).
+!route_provider/**/*.py
+# The client package: every image copies it and the shared helpers.
+!route_provider_client/*.py
+**/state/**
+# Provider images take only their own launcher, client, adapter and the shared supervisor.
+route_provider/providers/**
+!route_provider/providers/supervisor.py
+!route_provider/providers/finding.py
+!route_provider/providers/*/Dockerfile
+!route_provider/providers/*/provider.json
+!route_provider/providers/*/container.py
+!route_provider/providers/opera/direct.py
+!route_provider/providers/opera/exits.py
+!route_provider/providers/hide_me/adapter.py
+!route_provider/providers/hide_me/locations.py
+!route_provider/providers/psiphon/regions.py
+!route_provider/providers/psiphon/config.json
+route_provider/tor/**
+!route_provider/tor/__init__.py
+!route_provider/tor/circuits.py
+!route_provider/tor/container.py
+!route_provider/tor/Dockerfile
+!route_provider/tor/container.torrc

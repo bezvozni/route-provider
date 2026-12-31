@@ -1,0 +1,3 @@
+-r requirements-routes.txt
+-r requirements-telemetry.txt
+PyYAML==6.0.3

@@ -1,0 +1,4 @@
+# Builds the client package's wheel. Pinned: the same source gives the same wheel, byte
+# for byte, so a consumer can check the copy it vendors (CONTRACT.md, "Versions").
+setuptools==84.2.1
+wheel==0.48.0
