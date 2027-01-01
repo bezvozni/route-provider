@@ -27,6 +27,9 @@ COPY route_provider/shared/*.py route_provider/shared/
 COPY route_provider_client/*.py route_provider_client/
 COPY ${RP}/providers/proton/container.py ${RP}/providers/proton/
 
+# D-158: notices accompany the downloaded executable in the distributed image.
+COPY third_party/* /usr/share/doc/route-provider/
+
 USER tunnel
 STOPSIGNAL SIGTERM
 CMD ["python", "-X", "utf8", "-B", "-m", "route_provider.providers.proton.container"]

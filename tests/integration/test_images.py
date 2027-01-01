@@ -7,8 +7,11 @@ built it green. This reads each Dockerfile's COPY lines (ARGs expanded, globs ma
 module a copied file imports is copied too.
 No test enters a build context: the tests live in ``tests/``, which ``.dockerignore``
 keeps out as a whole.
+
+D-158: distribution notices must remain in the build context.
 """
 import ast
+import json
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -16,6 +19,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tests.support import ROOT
 
@@ -175,3 +179,24 @@ class ImageTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DistributionImageTests(unittest.TestCase):
+    """D-158: Docker's effective context must include executable distribution notices."""
+
+    def required_notices(self):
+        manifest = json.loads((ROOT / 'third_party/manifest.json').read_text(encoding='utf-8'))
+        return manifest['executables']
+
+    def test_each_executable_image_copies_required_distribution_files(self):
+        for item in self.required_notices():
+            with self.subTest(name=item['name']):
+                present = copied(ROOT / item['dockerfile'])
+                required = {item['license_file'], 'third_party/manifest.json', 'third_party/README.md'}
+                self.assertEqual(required - present, set())
+
+    def test_late_ignore_exclusion_is_observable_in_the_effective_copy(self):
+        item = next(item for item in self.required_notices() if item['name'] == 'psiphon')
+        with patch(__name__ + '.DOCKERIGNORE', [*DOCKERIGNORE, item['license_file']]):
+            present = copied(ROOT / item['dockerfile'])
+        self.assertNotIn(item['license_file'], present)

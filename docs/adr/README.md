@@ -26,6 +26,7 @@ decision about the gateway, recorded there. A record's dated amendments say what
 | [ADR-0155](0155-the-route-provider-only-gathers-and-shows.md) | Accepted | The route provider only gathers and shows; providers send it their routes | `tests/integration/vpn_hub/test_provider_push.py`, `tests/integration/vpn_hub/test_route_stream.py`, `tests/integration/test_boundary.py`, `ci/conventions.py` |
 | [ADR-0156](0156-the-services-send-opentelemetry-to-the-shared-collector.md) | Accepted | The services send OpenTelemetry to the shared collector | `tests/unit/vpn_hub/test_telemetry.py`, `tests/unit/shared/test_shared.py`, `tests/unit/test_client.py` |
 | [ADR-0157](0157-own-repository-and-a-public-client-package.md) | Accepted | The route provider has its own repository and a public client package | `tests/integration/test_boundary.py`, `tests/integration/test_contract.py`, `tests/integration/test_images.py`, `ci/conventions.py` |
+| [ADR-0158](0158-ship-third-party-distribution-notices.md) | Accepted | Ship third-party distribution notices | `tests/unit/test_distribution.py`, `tests/integration/test_images.py` |
 
 What no test covers yet is listed at the end of each record's `## Verification`.
 
