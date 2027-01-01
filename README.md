@@ -52,3 +52,9 @@ uses, at commit
 there. The move changed packaging and imports, not behaviour
 ([ADR-0157](docs/adr/0157-own-repository-and-a-public-client-package.md)). The licence is the
 same, [MIT](LICENSE).
+
+## Third-party distribution
+
+The project's MIT license covers its own code. Executable notices, pinned source references
+and Psiphon corresponding-source delivery are in [third_party/](third_party/README.md).
+See [SECURITY.md](SECURITY.md) for reporting and authorization boundaries.

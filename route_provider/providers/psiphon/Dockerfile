@@ -15,6 +15,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
     && curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /usr/local/bin/psiphon \
         https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/3ec398d5710527bb7a01684aecf413c74ce81eed/linux/psiphon-tunnel-core-x86_64 \
     && echo "151d70ee3a96d0a1336794fdd5ef5fa8da096577019bf540d488b2caa252efa9  /usr/local/bin/psiphon" | sha256sum -c - \
+    && mkdir -p /usr/share/doc/route-provider \
+    && curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /usr/share/doc/route-provider/psiphon-source.tar.gz \
+        https://codeload.github.com/Psiphon-Labs/psiphon-tunnel-core/tar.gz/97c7eb11de4e7f5ebb3cfe7ee4c823764ca6aa21 \
+    && echo "c4a81a3cef8fb6b2325c53f7ddaa49c5e4cafcfaf6d43f69b23a1b98a487ec42  /usr/share/doc/route-provider/psiphon-source.tar.gz" | sha256sum -c - \
     && chmod 755 /usr/local/bin/psiphon \
     && useradd --system --uid 10002 --create-home tunnel \
     && mkdir -p /run/providers /var/lib/provider $RP/providers/psiphon \
@@ -27,6 +31,9 @@ COPY route_provider/shared/*.py route_provider/shared/
 COPY route_provider_client/*.py route_provider_client/
 COPY ${RP}/providers/psiphon/container.py ${RP}/providers/psiphon/regions.py ${RP}/providers/psiphon/config.json \
      ${RP}/providers/psiphon/
+
+# D-158: notices accompany the downloaded executable in the distributed image.
+COPY third_party/* /usr/share/doc/route-provider/
 
 USER tunnel
 STOPSIGNAL SIGTERM

@@ -56,6 +56,8 @@ jobs:
           offline route-provider/opera:ci python -X utf8 -B -c "from $pkg.opera.direct import BINARY; assert BINARY.is_file(), BINARY"
           offline -e OPERA_DIRECT_SCAN_PREFIXES= route-provider/opera:ci python -X utf8 -B -m $pkg.opera.container --plan
           offline -e PSIPHON_COUNT=2 route-provider/psiphon:ci python -X utf8 -B -m $pkg.psiphon.container --plan
+          # D-158: inspect the distributed GPL source and license without starting a tunnel.
+          offline route-provider/psiphon:ci python -c "import pathlib,tarfile; p=pathlib.Path('/usr/share/doc/route-provider'); assert (p/'psiphon.LICENSE.txt').is_file(); a=tarfile.open(p/'psiphon-source.tar.gz'); assert any(n.endswith('/ConsoleClient/make.bash') for n in a.getnames())"
           offline route-provider/hide-me:ci python -X utf8 -B -c "import $pkg.hide_me.adapter"
           offline route-provider/hide-me:ci python -X utf8 -B -m $pkg.hide_me.container --plan
           offline route-provider/proton:ci sh -c "test -x /usr/local/bin/wireproxy && python -X utf8 -B -m $pkg.proton.container --plan"

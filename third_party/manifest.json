@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "executables": [
+    {
+      "name": "opera-proxy",
+      "dockerfile": "route_provider/providers/opera/Dockerfile",
+      "version": "v1.15.0-fork",
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/snawoot-proxies-forks/opera-proxy/v1.15.0-fork/LICENSE",
+      "license_file": "third_party/opera-proxy.LICENSE.txt",
+      "license_sha256": "bab97e0ea0bc99995fbef26e13b3a26537a277d6405781b30fa0dd948699b86e",
+      "binary_url": "https://github.com/snawoot-proxies-forks/opera-proxy/releases/download/v1.15.0-fork/opera-proxy.linux-amd64",
+      "binary_sha256": "b499205f25c39b365051b7584d1998a949c1326df26863a4be6d3d722cba80a5",
+      "source_url": "https://github.com/snawoot-proxies-forks/opera-proxy/tree/v1.15.0-fork"
+    },
+    {
+      "name": "psiphon",
+      "dockerfile": "route_provider/providers/psiphon/Dockerfile",
+      "version": "3ec398d5710527bb7a01684aecf413c74ce81eed",
+      "license": "GPL-3.0",
+      "license_url": "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/3ec398d5710527bb7a01684aecf413c74ce81eed/LICENSE",
+      "license_file": "third_party/psiphon.LICENSE.txt",
+      "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "binary_url": "https://raw.githubusercontent.com/Psiphon-Labs/psiphon-tunnel-core-binaries/3ec398d5710527bb7a01684aecf413c74ce81eed/linux/psiphon-tunnel-core-x86_64",
+      "binary_sha256": "151d70ee3a96d0a1336794fdd5ef5fa8da096577019bf540d488b2caa252efa9",
+      "source_url": "https://github.com/Psiphon-Labs/psiphon-tunnel-core/tree/97c7eb11de4e7f5ebb3cfe7ee4c823764ca6aa21",
+      "source_archive_url": "https://codeload.github.com/Psiphon-Labs/psiphon-tunnel-core/tar.gz/97c7eb11de4e7f5ebb3cfe7ee4c823764ca6aa21",
+      "source_archive_sha256": "c4a81a3cef8fb6b2325c53f7ddaa49c5e4cafcfaf6d43f69b23a1b98a487ec42",
+      "source_commit": "97c7eb11de4e7f5ebb3cfe7ee4c823764ca6aa21",
+      "source_evidence": "https://github.com/Psiphon-Labs/psiphon-tunnel-core-binaries/commit/3ec398d5710527bb7a01684aecf413c74ce81eed"
+    },
+    {
+      "name": "wireproxy",
+      "dockerfile": "route_provider/providers/proton/Dockerfile",
+      "version": "v1.1.3",
+      "license": "ISC",
+      "license_url": "https://raw.githubusercontent.com/windtf/wireproxy/v1.1.3/LICENSE",
+      "license_file": "third_party/wireproxy.LICENSE.txt",
+      "license_sha256": "12e05cf70e2876d0cfd1c649e1c0032f82a370b365dcccd7d5a03feee17f2625",
+      "binary_url": "https://github.com/windtf/wireproxy/releases/download/v1.1.3/wireproxy_linux_amd64.tar.gz",
+      "binary_sha256": "e88c1d090740373fc606c1bafd81d9a5eadc642cce5667616e20e9d7a444f51c",
+      "source_url": "https://github.com/windtf/wireproxy/tree/v1.1.3"
+    },
+    {
+      "name": "usque",
+      "dockerfile": "route_provider/providers/warp/Dockerfile",
+      "version": "v4.2.1",
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/Diniboy1123/usque/v4.2.1/LICENSE.md",
+      "license_file": "third_party/usque.LICENSE.txt",
+      "license_sha256": "e95c664f6b81fdd174519f63470ea17cb4eb894db3ece06436ae2badc64165fc",
+      "binary_url": "https://github.com/Diniboy1123/usque/releases/download/v4.2.1/usque_4.2.1_linux_amd64.zip",
+      "binary_sha256": "4117e20695078af9c11edecd1a826c009bbc7ea0b7f64458612b4198910bc313",
+      "source_url": "https://github.com/Diniboy1123/usque/tree/v4.2.1"
+    }
+  ]
+}

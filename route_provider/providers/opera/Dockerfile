@@ -30,6 +30,9 @@ COPY route_provider_client/*.py route_provider_client/
 COPY ${RP}/providers/opera/container.py ${RP}/providers/opera/direct.py ${RP}/providers/opera/exits.py \
      ${RP}/providers/opera/
 
+# D-158: notices accompany the downloaded executable in the distributed image.
+COPY third_party/* /usr/share/doc/route-provider/
+
 USER tunnel
 STOPSIGNAL SIGTERM
 CMD ["python", "-X", "utf8", "-B", "-m", "route_provider.providers.opera.container"]

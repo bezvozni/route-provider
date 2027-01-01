@@ -30,3 +30,6 @@ route_provider/tor/**
 !route_provider/tor/container.py
 !route_provider/tor/Dockerfile
 !route_provider/tor/container.torrc
+
+# D-158: third-party notices are image build inputs, not runtime state.
+!third_party/*
