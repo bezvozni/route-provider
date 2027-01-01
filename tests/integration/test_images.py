@@ -177,8 +177,6 @@ class ImageTests(unittest.TestCase):
             self.assertEqual(found, ['Dockerfile', 'Dockerfile.other'])                       # git: only what it tracks
 
 
-if __name__ == '__main__':
-    unittest.main()
 
 
 class DistributionImageTests(unittest.TestCase):
@@ -200,3 +198,7 @@ class DistributionImageTests(unittest.TestCase):
         with patch(__name__ + '.DOCKERIGNORE', [*DOCKERIGNORE, item['license_file']]):
             present = copied(ROOT / item['dockerfile'])
         self.assertNotIn(item['license_file'], present)
+
+
+if __name__ == '__main__':
+    unittest.main()
