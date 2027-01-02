@@ -104,8 +104,10 @@ step 4 until step 5 is done, a few minutes; the gateway answers that it has none
 
 **Before.** None of this touches the running stack.
 
-1. Choose the releases: a `sha-<commit>` of this repository and the request-gateway commit that
-   takes routes from outside. Have both images on the host: `deploy.py --private-dir <new> deploy`
+1. Choose the releases: a `sha-<commit>` of this repository and, for request-gateway,
+   **`e41e7f3`** (`sha-e41e7f3`): it takes routes from outside and still runs `pinggy` itself. Not
+   its `main`: from `8206caa` on, `pinggy` is a stack of its own, and that is a separate switch,
+   described in request-gateway's `DEPLOY.md`. Have both images on the host: `deploy.py --private-dir <new> deploy`
    is step 4, so here only pull or build
    (`docker compose -p route-provider --env-file <new>/.env build` or `pull`).
 2. Make the private folder `<new>`: `config/` copied from the old one, and an `.env` with the
@@ -134,8 +136,8 @@ step 4 until step 5 is done, a few minutes; the gateway answers that it has none
 
    Compose warns that the volumes were created for another project. That is expected, and it
    uses them as they are.
-5. Deploy request-gateway at its new commit, `gateway` and `pinggy` only
-   (`deploy --only gateway pinggy`): the stopped containers stay for a rollback.
+5. Deploy request-gateway from a checkout at `e41e7f3`, `gateway` and `pinggy` only
+   (`deploy --release sha-e41e7f3 --only gateway pinggy`): the stopped containers stay for a rollback.
 6. Check: `/v1/health` of the gateway, one page through it, `capacity` against step 3.
 
 **Roll back** at any point:
@@ -150,8 +152,8 @@ and, if step 5 was done, deploy request-gateway at its old commit from its old c
 
 Do not use `deploy.py rollback` of the new checkout for this: it removes the stopped containers.
 
-**After** a few quiet days, `deploy.py deploy --force` of request-gateway, without `--only`, removes
-the seven stopped containers; their volumes stay. From then on a rollback is
+**After** a few quiet days, `deploy.py deploy --force` of request-gateway at the same `e41e7f3`,
+without `--only`, removes the seven stopped containers; their volumes stay. From then on a rollback is
 `docker compose -p route-provider stop` and a full deploy of the old request-gateway commit from its
 old checkout.
 
